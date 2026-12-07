@@ -13,6 +13,12 @@ from langchain_core.output_parsers import StrOutputParser
 from dotenv import load_dotenv
 load_dotenv()
 
+try:
+    if "GOOGLE_API_KEY" in st.secrets:
+        os.environ["GOOGLE_API_KEY"] = st.secrets["GOOGLE_API_KEY"]
+except Exception:
+    pass  # no secrets file locally, so the .env key is used instead
+
 # If you get a "model not found" error, change these names to the current free Gemini models
 LLM_MODEL = "gemini-3.5-flash-lite"
 EMBED_MODEL = "models/gemini-embedding-001"
